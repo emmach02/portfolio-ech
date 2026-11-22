@@ -1,0 +1,30 @@
+<section id="trayectoria" class="section" data-route="man historial">
+  <div class="section-header">
+    <div>
+      <p class="section-route">04 // man historial</p>
+      <h2 class="section-title">Trayectoria &amp; Formación</h2>
+    </div>
+    <p class="section-subtitle">Hacé clic en cada hito para ampliar la información.</p>
+  </div>
+
+  <div class="timeline-list">
+    @for (item of items(); track item.id) {
+      <div class="timeline-item">
+        <button
+          type="button"
+          class="timeline-card-btn"
+          (click)="selectMilestone.emit(item.id)"
+          [attr.aria-label]="'Ampliar detalle de ' + item.role"
+        >
+          <div class="timeline-top">
+            <span class="timeline-period">{{ item.period }}</span>
+            <span class="timeline-hint">ver detalle →</span>
+          </div>
+          <h3 class="timeline-role">{{ item.role }}</h3>
+          <p class="timeline-org">{{ item.org }}</p>
+          <p class="timeline-desc">{{ item.desc }}</p>
+        </button>
+      </div>
+    }
+  </div>
+</section>

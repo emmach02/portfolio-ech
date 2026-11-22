@@ -1,0 +1,22 @@
+<div class="modal-backdrop cmd-modal-backdrop" role="dialog" aria-modal="true" aria-label="Navegación rápida"
+  (click)="onBackdropClick($event)">
+  <div class="cmd-box">
+    <div class="cmd-input-row">
+      <span class="cmd-prompt">$</span>
+      <input #cmdInput type="text" class="cmd-input" placeholder="cd /proyectos, /writeups, copiar correo, ls [-op].."
+        autocomplete="off" [value]="query()" (input)="onInput($event)" (keydown.enter)="onEnter()" />
+      <kbd class="kbd-badge">Esc</kbd>
+    </div>
+
+    <div class="cmd-list">
+      @for (item of filteredCommands(); track item.id) {
+      <button type="button" class="cmd-item" (click)="selectCommand.emit(item)">
+        <span class="cmd-item-code">{{ item.cmd }}</span>
+        <span class="cmd-item-desc">{{ item.desc }}</span>
+      </button>
+      } @empty {
+      <div class="cmd-empty">command not found</div>
+      }
+    </div>
+  </div>
+</div>

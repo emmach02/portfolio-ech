@@ -1,0 +1,27 @@
+<section id="seguridad" class="section" data-route="/var/log/writeups">
+  <div class="section-header">
+    <div>
+      <p class="section-route">02 // /var/log/writeups</p>
+      <h2 class="section-title">Seguridad &amp; CTF Write-ups</h2>
+    </div>
+    <p class="section-subtitle">Resoluciones técnicas, análisis de vulnerabilidades y remediación.</p>
+  </div>
+
+  <div class="writeups-grid">
+    @for (w of writeups(); track w.id) {
+      <article class="writeup-card">
+        <div class="writeup-top">
+          <div class="writeup-badge-row">
+            <span class="cwe-badge">{{ w.tag }}</span>
+            <span class="writeup-date">{{ w.date }}</span>
+          </div>
+          <h3 class="writeup-title">{{ w.title }}</h3>
+          <p class="writeup-excerpt">{{ w.excerpt }}</p>
+        </div>
+        <button type="button" class="writeup-btn" (click)="openWriteup.emit(w.id)">
+          cat writeup.md →
+        </button>
+      </article>
+    }
+  </div>
+</section>

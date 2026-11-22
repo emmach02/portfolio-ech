@@ -1,0 +1,28 @@
+<app-hero
+  [profile]="state.config.profile"
+  [copied]="state.copiedTarget() === 'hero'"
+  (copyEmail)="state.copyEmail('hero')"
+/>
+
+<app-projects-section
+  [projects]="state.config.projects"
+  [showMoreButton]="state.config.moreProjects.length > 0"
+  (openGallery)="state.openGallery($event)"
+/>
+
+<app-writeups-section
+  [writeups]="state.config.writeups"
+  (openWriteup)="state.openWriteupModal($event)"
+/>
+
+<app-stack-section [groups]="state.config.stack" />
+
+<app-timeline-section
+  [items]="state.config.timeline"
+  (selectMilestone)="state.openMilestoneModal($event)"
+/>
+
+<app-achievements-section
+  [badges]="state.config.achievements"
+  (selectBadge)="state.openAchievementModal($event)"
+/>

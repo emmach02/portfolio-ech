@@ -1,0 +1,48 @@
+<app-header
+  [profile]="state.config.profile"
+  [currentPath]="state.currentPath()"
+  (openPalette)="state.openCommandPalette()"
+/>
+
+<main class="container main-shell">
+  <router-outlet />
+</main>
+
+<app-footer
+  [profile]="state.config.profile"
+  [copied]="state.copiedTarget() === 'footer'"
+  (copyEmail)="state.copyEmail('footer')"
+/>
+
+@if (state.activeProject(); as project) {
+  <app-lightbox-modal
+    [project]="project"
+    [imageIndex]="state.activeImageIndex()"
+    (closeModal)="state.closeLightbox()"
+    (navigate)="state.navigateLightbox($event)"
+  />
+}
+
+@if (state.activeWriteup(); as writeup) {
+  <app-writeup-modal [writeup]="writeup" (closeModal)="state.closeWriteupModal()" />
+}
+
+@if (state.activeMilestone(); as milestone) {
+  <app-timeline-modal [milestone]="milestone" (closeModal)="state.closeMilestoneModal()" />
+}
+
+@if (state.activeAchievement(); as badge) {
+  <app-achievement-modal [badge]="badge" (closeModal)="state.closeAchievementModal()" />
+}
+
+@if (state.commandPaletteOpen()) {
+  <app-command-palette-modal
+    [commands]="quickCommands"
+    (closeModal)="state.closeCommandPalette()"
+    (selectCommand)="executeQuickCommand($event)"
+  />
+}
+
+@if (state.toastMessage(); as toast) {
+  <div class="toast" role="status" aria-live="polite">{{ toast }}</div>
+}

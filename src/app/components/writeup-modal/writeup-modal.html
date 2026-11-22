@@ -1,0 +1,44 @@
+<div
+  class="modal-backdrop"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Detalle técnico"
+  (click)="onBackdropClick($event)"
+>
+  <div class="writeup-modal-box">
+    <div class="lightbox-header">
+      <div>
+        <div class="lightbox-counter">{{ writeup().tag }} · {{ writeup().date }}</div>
+        <div class="lightbox-title">{{ writeup().title }}</div>
+      </div>
+      <button type="button" class="nav-pill-btn" (click)="closeModal.emit()">cerrar [Esc]</button>
+    </div>
+
+    <div class="writeup-modal-body">
+      <div>
+        <strong class="writeup-section-heading">1. Contexto &amp; Vector</strong>
+        <p>{{ writeup().problem }}</p>
+      </div>
+      <div>
+        <strong class="writeup-section-heading">2. Análisis Técnico</strong>
+        <p>{{ writeup().analysis }}</p>
+      </div>
+      <div>
+        <strong class="writeup-section-heading writeup-section-heading--spaced">
+          3. Remediación &amp; Hardening
+        </strong>
+        <ul class="project-highlights">
+          @for (item of writeup().remediation; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </div>
+      <div>
+        <strong class="writeup-section-heading writeup-section-heading--spaced">
+          4. Referencia de Código
+        </strong>
+        <pre class="code-snippet">{{ writeup().snippet }}</pre>
+      </div>
+    </div>
+  </div>
+</div>

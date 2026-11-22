@@ -1,0 +1,25 @@
+<section id="stack" class="section" data-route="/etc/stack">
+  <div class="section-header">
+    <div>
+      <p class="section-route">03 // /etc/stack</p>
+      <h2 class="section-title">Stack Tecnológico</h2>
+    </div>
+    <p class="section-subtitle">Herramientas agrupadas por dominio operativo.</p>
+  </div>
+
+  <div class="stack-grid">
+    @for (group of groups(); track group.file) {
+      <div class="stack-card">
+        <div class="stack-card-header">
+          <h3 class="stack-card-title">{{ group.title }}</h3>
+          <span class="stack-file">{{ group.file }}</span>
+        </div>
+        <div class="stack-items">
+          @for (item of group.items; track item) {
+            <span class="stack-pill">{{ item }}</span>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</section>

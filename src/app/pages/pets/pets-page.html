@@ -1,0 +1,37 @@
+<section class="more-projects-page pets-page">
+  <div class="more-projects-page-top">
+    <a routerLink="/" class="link-accent back-link">
+      ← volver al inicio
+    </a>
+
+    <div class="section-header more-projects-header">
+      <div>
+        <p class="section-route">00 // ~/.mascotas</p>
+        <h1 class="section-title">Mis mascotas</h1>
+      </div>
+      <p class="section-subtitle">
+        Easter egg desbloqueado con <code>ls -a</code>.
+      </p>
+    </div>
+  </div>
+
+  <div class="pets-grid">
+    @for (pet of state.config.pets; track pet.id) {
+    <article class="pet-card">
+      <div class="pet-photo-wrap">
+        @if (pet.src) {
+        <img [src]="pet.src" [alt]="pet.name" class="pet-photo-img" loading="lazy" />
+        } @else {
+        <div class="pet-photo-placeholder" aria-label="Espacio para foto de mascota">
+          <span class="hero-avatar-hint">R2: mimados/amy.webp</span>
+        </div>
+        }
+      </div>
+      <div class="pet-meta">
+        <h2 class="pet-name">{{ pet.name }}</h2>
+        <p class="pet-caption">{{ pet.caption }}</p>
+      </div>
+    </article>
+    }
+  </div>
+</section>

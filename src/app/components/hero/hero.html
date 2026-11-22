@@ -1,0 +1,88 @@
+<section class="hero" data-route="~$">
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="systemd-badge">
+        <span class="dot-green"></span>
+        <span class="systemd-label">status:</span>
+        <span class="systemd-green">active (running)</span>
+        <span class="systemd-sep">·</span>
+        <span class="systemd-loc">{{ profile().badge }}</span>
+      </div>
+
+      <div class="hero-heading">
+        <h1 class="hero-name">{{ profile().name }}</h1>
+        <p class="hero-role">{{ profile().role }}</p>
+      </div>
+
+      <p class="hero-bio">{{ profile().bio }}</p>
+
+      <div class="command-bar">
+        <div class="command-text">
+          <span class="command-prompt">$</span>
+          <code>{{ commandText() }}</code>
+        </div>
+        <button type="button" class="copy-pill" (click)="copyEmail.emit()">
+          {{ copied() ? 'copied [0]' : 'copiar' }}
+        </button>
+      </div>
+
+      <div class="hero-cta-group">
+        <a routerLink="/" fragment="proyectos" class="btn-primary">Explorar ~/proyectos</a>
+        <a routerLink="/" fragment="seguridad" class="btn-secondary">Leer /var/log/writeups</a>
+        @if (profile().cvUrl; as cvUrl) {
+          <a
+            [href]="cvUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-crimson"
+          >
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"
+              />
+            </svg>
+            <span>Descargar CV</span>
+          </a>
+        }
+      </div>
+    </div>
+
+    <div class="hero-avatar-wrap">
+      <div class="hero-avatar-card">
+        <div class="hero-avatar-frame">
+          @if (profile().avatarUrl; as avatar) {
+            <img [src]="avatar" [alt]="profile().name" class="hero-avatar-img" />
+          } @else {
+            <div class="hero-avatar-placeholder" aria-label="Espacio para foto de perfil">
+              <svg
+                class="hero-avatar-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"
+                />
+              </svg>
+              <span class="hero-avatar-hint">public/img/perfil.jpg</span>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,47 @@
+<div
+  class="modal-backdrop"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Visor de imagen"
+  (click)="onBackdropClick($event)"
+>
+  <div class="lightbox-box">
+    <div class="lightbox-header">
+      <div>
+        <div class="lightbox-title">{{ project().title }}</div>
+        <div class="lightbox-counter">{{ counterLabel() }}</div>
+      </div>
+      <button type="button" class="nav-pill-btn" (click)="closeModal.emit()">cerrar [Esc]</button>
+    </div>
+
+    <div class="lightbox-stage">
+      @if (currentImage().src; as imgSrc) {
+        <img [src]="imgSrc" [alt]="currentImage().caption || project().title" />
+      } @else {
+        <app-diagram-svg [type]="currentImage().diagramType ?? 'edge'" />
+      }
+    </div>
+
+    <div class="lightbox-footer">
+      <p class="lightbox-caption">{{ currentImage().caption }}</p>
+      <div class="lightbox-nav">
+        <button
+          type="button"
+          class="nav-pill-btn"
+          [disabled]="totalImages() <= 1"
+          (click)="navigate.emit(-1)"
+        >
+          ← anterior
+        </button>
+        <button
+          type="button"
+          class="nav-pill-btn"
+          [disabled]="totalImages() <= 1"
+          (click)="navigate.emit(1)"
+        >
+          siguiente →
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

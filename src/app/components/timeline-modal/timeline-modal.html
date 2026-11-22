@@ -1,0 +1,58 @@
+<div
+  class="modal-backdrop"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Detalle de trayectoria"
+  (click)="onBackdropClick($event)"
+>
+  <div class="writeup-modal-box timeline-modal-box">
+    <div class="lightbox-header">
+      <div>
+        <div class="lightbox-counter">{{ milestone().period }} · {{ milestone().org }}</div>
+        <div class="lightbox-title">{{ milestone().role }}</div>
+      </div>
+      <button type="button" class="nav-pill-btn" (click)="closeModal.emit()">cerrar [Esc]</button>
+    </div>
+
+    <div class="writeup-modal-body">
+      <div>
+        <strong class="writeup-section-heading">Resumen</strong>
+        <p>{{ milestone().details || milestone().desc }}</p>
+      </div>
+
+      @if (milestone().highlights?.length) {
+        <div>
+          <strong class="writeup-section-heading writeup-section-heading--spaced">
+            Puntos destacados
+          </strong>
+          <ul class="project-highlights">
+            @for (point of milestone().highlights; track point) {
+              <li>{{ point }}</li>
+            }
+          </ul>
+        </div>
+      }
+
+      @if (milestone().stack?.length) {
+        <div>
+          <strong class="writeup-section-heading writeup-section-heading--spaced">
+            Tecnologías &amp; herramientas
+          </strong>
+          <div class="tech-tags">
+            @for (tech of milestone().stack; track tech) {
+              <span class="tech-tag">{{ tech }}</span>
+            }
+          </div>
+        </div>
+      }
+
+      @if (milestone().url; as linkUrl) {
+        <div class="timeline-modal-actions">
+          <a [href]="linkUrl" target="_blank" rel="noopener noreferrer" class="link-accent">
+            ver referencia ↗
+          </a>
+        </div>
+      }
+    </div>
+  </div>
+</div>

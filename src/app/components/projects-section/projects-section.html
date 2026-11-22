@@ -1,0 +1,89 @@
+<section id="proyectos" class="section" data-route="~/proyectos">
+  <div class="section-header">
+    <div>
+      <p class="section-route">01 // ~/proyectos</p>
+      <h2 class="section-title">Proyectos Destacados</h2>
+    </div>
+    <p class="section-subtitle">
+      Hacé clic en el cuadrito de cada proyecto para expandir sus capturas y diagramas.
+    </p>
+  </div>
+
+  <div class="projects-list">
+    @for (proj of projects(); track proj.id; let idx = $index) {
+      <article class="project-card" [class.reversed]="idx % 2 === 1">
+        <div class="project-thumb-wrap">
+          @let firstImg = proj.images[0];
+          <button
+            type="button"
+            class="project-thumb-box"
+            (click)="openGallery.emit({ projectId: proj.id, index: 0 })"
+            [attr.aria-label]="'Expandir vista previa de ' + proj.title"
+          >
+            <div class="project-thumb-media">
+              @if (firstImg?.src) {
+                <img [src]="firstImg.src" [alt]="proj.title" loading="lazy" />
+              } @else {
+                <app-diagram-svg [type]="firstImg?.diagramType ?? 'edge'" />
+              }
+            </div>
+            <span class="expand-pill">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+              </svg>
+              <span>expand [1/{{ proj.images.length }}]</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="domain-tag">{{ proj.domain }}</span>
+            <span class="project-year">{{ proj.year }}</span>
+          </div>
+
+          <h3 class="project-title">{{ proj.title }}</h3>
+          <p class="project-summary">{{ proj.summary }}</p>
+
+          <ul class="project-highlights">
+            @for (item of proj.highlights; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+
+          <div class="tech-tags">
+            @for (tech of proj.stack; track tech) {
+              <span class="tech-tag">{{ tech }}</span>
+            }
+          </div>
+
+          <div class="project-links">
+            <button
+              type="button"
+              class="link-accent"
+              (click)="openGallery.emit({ projectId: proj.id, index: 0 })"
+            >
+              ver galería ({{ proj.images.length }}) ↗
+            </button>
+            <a [href]="proj.repoUrl" target="_blank" rel="noopener noreferrer" class="link-muted">
+              código fuente ↗
+            </a>
+            @if (proj.demoUrl) {
+              <a [href]="proj.demoUrl" target="_blank" rel="noopener noreferrer" class="link-muted">
+                live demo ↗
+              </a>
+            }
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+
+  @if (showMoreButton()) {
+    <div class="projects-more-wrap">
+      <a routerLink="/proyectos" class="btn-secondary projects-more-btn">
+        ver más
+      </a>
+    </div>
+  }
+</section>
