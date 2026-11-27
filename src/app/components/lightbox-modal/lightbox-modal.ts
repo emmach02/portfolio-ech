@@ -1,10 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { Project } from '../../data/portfolio.data';
 import { DiagramSvgComponent } from '../diagram-svg/diagram-svg';
+import { MediaUrlPipe } from '../../pipes/media-url.pipe';
 
 @Component({
   selector: 'app-lightbox-modal',
-  imports: [DiagramSvgComponent],
+  imports: [DiagramSvgComponent, MediaUrlPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './lightbox-modal.html',
 })

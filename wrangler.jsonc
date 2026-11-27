@@ -1,11 +1,19 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "portfolio-emmach",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-21",
   "assets": {
     "directory": "./dist/portfolio-emmach/browser",
+    "binding": "ASSETS",
     "not_found_handling": "single-page-application"
   },
+  "r2_buckets": [
+    {
+      "binding": "MEDIA_BUCKET",
+      "bucket_name": "portfolio-ech"
+    }
+  ],
   "observability": {
     "enabled": true
   }

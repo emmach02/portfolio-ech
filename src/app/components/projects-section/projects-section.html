@@ -22,7 +22,7 @@
           >
             <div class="project-thumb-media">
               @if (firstImg?.src) {
-                <img [src]="firstImg.src" [alt]="proj.title" loading="lazy" />
+                <img [src]="firstImg.src | mediaUrl" [alt]="proj.title" loading="lazy" />
               } @else {
                 <app-diagram-svg [type]="firstImg?.diagramType ?? 'edge'" />
               }

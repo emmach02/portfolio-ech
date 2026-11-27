@@ -16,7 +16,7 @@
 
     <div class="lightbox-stage">
       @if (currentImage().src; as imgSrc) {
-        <img [src]="imgSrc" [alt]="currentImage().caption || project().title" />
+        <img [src]="imgSrc | mediaUrl" [alt]="currentImage().caption || project().title" />
       } @else {
         <app-diagram-svg [type]="currentImage().diagramType ?? 'edge'" />
       }

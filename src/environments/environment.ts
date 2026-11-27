@@ -1,5 +1,5 @@
 export const environment = {
   production: true,
-  /** URL pública del bucket Cloudflare R2 (Custom Domain). */
-  mediaBaseUrl: 'https://assets.emmanuelch.com.ar',
+  /** Ruta protegida del Worker que sirve archivos del bucket Cloudflare R2. */
+  mediaBaseUrl: '/media',
 };

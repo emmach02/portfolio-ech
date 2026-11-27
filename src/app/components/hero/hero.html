@@ -31,7 +31,7 @@
         <a routerLink="/" fragment="seguridad" class="btn-secondary">Leer /var/log/writeups</a>
         @if (profile().cvUrl; as cvUrl) {
           <a
-            [href]="cvUrl"
+            [href]="cvUrl | mediaUrl"
             target="_blank"
             rel="noopener noreferrer"
             class="btn-crimson"
@@ -61,7 +61,7 @@
       <div class="hero-avatar-card">
         <div class="hero-avatar-frame">
           @if (profile().avatarUrl; as avatar) {
-            <img [src]="avatar" [alt]="profile().name" class="hero-avatar-img" />
+            <img [src]="avatar | mediaUrl" [alt]="profile().name" class="hero-avatar-img" />
           } @else {
             <div class="hero-avatar-placeholder" aria-label="Espacio para foto de perfil">
               <svg

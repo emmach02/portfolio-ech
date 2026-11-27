@@ -8,6 +8,7 @@ import { MoreProjectsPageComponent } from './pages/more-projects/more-projects-p
 import { AchievementsPageComponent } from './pages/achievements/achievements-page';
 import { mediaUrl, PORTFOLIO_CONFIG } from './data/portfolio.data';
 import { PortfolioStateService } from './services/portfolio-state.service';
+import { MediaSessionService } from './services/media-session.service';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -73,7 +74,7 @@ describe('App', () => {
 
     const img = compiled.querySelector('.hero-avatar-img') as HTMLImageElement | null;
     expect(img).toBeTruthy();
-    expect(img?.getAttribute('src')).toBe('https://assets.emmanuelch.com.ar/profile_pic_2.webp');
+    expect(img?.getAttribute('src')).toBe('/media/profile_pic_2.webp');
   });
 
   it('should resolve mediaUrl for local assets, R2 base URLs, and absolute URLs', () => {
@@ -131,8 +132,8 @@ describe('App', () => {
   it('should render Smart-Check R2 images instead of SVG diagrams', () => {
     const smartCheck = PORTFOLIO_CONFIG.projects.find((p) => p.id === 'smart-check');
     expect(smartCheck?.images.map((img) => img.src)).toEqual([
-      'https://assets.emmanuelch.com.ar/smartcheck/smarteam.webp',
-      'https://assets.emmanuelch.com.ar/smartcheck/demo_feria.webp',
+      '/media/smartcheck/smarteam.webp',
+      '/media/smartcheck/demo_feria.webp',
     ]);
   });
 
@@ -248,7 +249,22 @@ describe('App', () => {
 
     const cvBtn = fixture.nativeElement.querySelector('.btn-crimson') as HTMLAnchorElement | null;
     expect(cvBtn).toBeTruthy();
-    expect(cvBtn?.getAttribute('href')).toBe('https://assets.emmanuelch.com.ar/CV_2026_Chaile_v1.pdf');
+    expect(cvBtn?.getAttribute('href')).toBe('/media/CV_2026_Chaile_v1.pdf');
     expect(cvBtn?.textContent).toContain('Descargar CV');
+  });
+
+  it('should append session token only to /media/ URLs in HeroComponent', () => {
+    const mediaSession = TestBed.inject(MediaSessionService);
+    mediaSession.token.set('abc.123');
+
+    const fixture = TestBed.createComponent(HeroComponent);
+    fixture.componentRef.setInput('profile', PORTFOLIO_CONFIG.profile);
+    fixture.detectChanges();
+
+    const cvBtn = fixture.nativeElement.querySelector('.btn-crimson') as HTMLAnchorElement | null;
+    const avatar = fixture.nativeElement.querySelector('.hero-avatar-img') as HTMLImageElement | null;
+    expect(cvBtn?.getAttribute('href')).toBe('/media/CV_2026_Chaile_v1.pdf?t=abc.123');
+    expect(avatar?.getAttribute('src')).toBe('/media/profile_pic_2.webp?t=abc.123');
+    expect(mediaSession.resolve('https://github.com/emmach')).toBe('https://github.com/emmach');
   });
 });
