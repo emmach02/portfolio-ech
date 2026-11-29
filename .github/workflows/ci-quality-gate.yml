@@ -1,0 +1,60 @@
+name: Puerta de Calidad y Seguridad
+
+on:
+  push:
+    branches: [staging]
+  pull_request:
+    branches: [staging, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secret-scan:
+    name: Escaneo de secretos
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: GitLeaks Scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  
+  test-and-build:
+    name: Audit, Tests y build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+      
+      - name: lockfile
+        run: npm ci
+
+      - name: Auditoria de dependencias
+        run: npm audit --audit-level=high
+      
+      - name: Ejecutar tests unitarios
+        run: npx ng test --watch=false
+      
+      - name: Build de producción
+        run: npx ng build --configuration production
+
+      - name: Validar configuración de Wrangler
+        run: npx wrangler deploy --dry-run   
