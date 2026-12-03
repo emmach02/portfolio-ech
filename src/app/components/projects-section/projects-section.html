@@ -12,28 +12,62 @@
   <div class="projects-list">
     @for (proj of projects(); track proj.id; let idx = $index) {
       <article class="project-card" [class.reversed]="idx % 2 === 1">
-        <div class="project-thumb-wrap">
-          @let firstImg = proj.images[0];
+        <div
+          class="project-thumb-wrap"
+          [class.controls-visible]="touchControlsProjectId() === proj.id"
+          (touchstart)="onThumbTouchStart(proj, $event)"
+          (touchend)="onThumbTouchEnd(proj, $event)"
+        >
+          @let activeIdx = getActiveIndex(proj);
+          @let currentImg = proj.images[activeIdx];
           <button
             type="button"
             class="project-thumb-box"
-            (click)="openGallery.emit({ projectId: proj.id, index: 0 })"
+            (click)="onThumbClick(proj)"
             [attr.aria-label]="'Expandir vista previa de ' + proj.title"
           >
             <div class="project-thumb-media">
-              @if (firstImg?.src) {
-                <img [src]="firstImg.src | mediaUrl" [alt]="proj.title" loading="lazy" />
+              @if (currentImg?.src) {
+                <img
+                  [src]="currentImg.src | mediaUrl"
+                  [alt]="currentImg.caption || proj.title"
+                  loading="lazy"
+                  draggable="false"
+                />
               } @else {
-                <app-diagram-svg [type]="firstImg?.diagramType ?? 'edge'" />
+                <app-diagram-svg [type]="currentImg?.diagramType ?? 'edge'" />
               }
             </div>
             <span class="expand-pill">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
               </svg>
-              <span>expand [1/{{ proj.images.length }}]</span>
+              <span>expand [{{ activeIdx + 1 }}/{{ proj.images.length }}]</span>
             </span>
           </button>
+
+          @if (proj.images.length > 1) {
+            <button
+              type="button"
+              class="project-thumb-arrow project-thumb-arrow--prev"
+              aria-label="Imagen anterior del proyecto"
+              (click)="stepImage(proj, -1, $event)"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="project-thumb-arrow project-thumb-arrow--next"
+              aria-label="Imagen siguiente del proyecto"
+              (click)="stepImage(proj, 1, $event)"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+          }
         </div>
 
         <div class="project-body">
@@ -65,9 +99,17 @@
             >
               ver galería ({{ proj.images.length }}) ↗
             </button>
-            <a [href]="proj.repoUrl" target="_blank" rel="noopener noreferrer" class="link-muted">
-              código fuente ↗
-            </a>
+            @if (proj.repoLinks?.length) {
+              @for (repo of proj.repoLinks; track repo.url) {
+                <a [href]="repo.url" target="_blank" rel="noopener noreferrer" class="link-muted">
+                  {{ repo.label }} ↗
+                </a>
+              }
+            } @else if (proj.repoUrl) {
+              <a [href]="proj.repoUrl" target="_blank" rel="noopener noreferrer" class="link-muted">
+                código fuente ↗
+              </a>
+            }
             @if (proj.demoUrl) {
               <a [href]="proj.demoUrl" target="_blank" rel="noopener noreferrer" class="link-muted">
                 live demo ↗

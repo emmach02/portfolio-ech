@@ -11,6 +11,7 @@
   "r2_buckets": [
     {
       "binding": "MEDIA_BUCKET",
+      "remote": true,
       "bucket_name": "portfolio-ech"
     }
   ],

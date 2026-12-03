@@ -87,6 +87,40 @@ import { DiagramType } from '../../data/portfolio.data';
           </text>
         </svg>
       }
+      @case ('almacenit') {
+        <svg viewBox="0 0 640 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="400" fill="#14161A" />
+          <text x="28" y="36" fill="#6B7280" font-family="monospace" font-size="12">
+            ALMACENIT // INVENTARIO · ENVÍOS · DEVOLUCIONES (SCRUM 2024)
+          </text>
+          <rect x="44" y="128" width="144" height="118" rx="10" fill="#191B20" stroke="#383C47" />
+          <text x="60" y="158" fill="#FB923C" font-family="monospace" font-size="11">01. FRONTEND</text>
+          <text x="60" y="184" fill="#F3F4F6" font-family="sans-serif" font-size="14" font-weight="600">
+            React + Vite
+          </text>
+          <text x="60" y="208" fill="#9CA3AF" font-family="monospace" font-size="11">PDF · Excel · UI</text>
+          <line x1="188" y1="187" x2="236" y2="187" stroke="#F97316" stroke-width="2" />
+          <polygon points="236,182 246,187 236,192" fill="#F97316" />
+          <rect x="246" y="114" width="166" height="146" rx="10" fill="#191B20" stroke="#F97316" stroke-width="1.5" />
+          <text x="262" y="144" fill="#FB923C" font-family="monospace" font-size="11">02. BACKEND API</text>
+          <text x="262" y="170" fill="#F3F4F6" font-family="sans-serif" font-size="15" font-weight="700">
+            Spring Boot 3
+          </text>
+          <text x="262" y="194" fill="#9CA3AF" font-family="monospace" font-size="11">Java 17 · JWT</text>
+          <text x="262" y="218" fill="#34D399" font-family="monospace" font-size="11">● Mail + Twilio</text>
+          <line x1="412" y1="187" x2="454" y2="187" stroke="#F97316" stroke-width="2" />
+          <polygon points="454,182 464,187 454,192" fill="#F97316" />
+          <rect x="464" y="106" width="134" height="44" rx="8" fill="#191B20" stroke="#383C47" />
+          <text x="480" y="133" fill="#F3F4F6" font-family="monospace" font-size="12">MySQL · Stock</text>
+          <rect x="464" y="165" width="134" height="44" rx="8" fill="#191B20" stroke="#383C47" />
+          <text x="480" y="192" fill="#F3F4F6" font-family="monospace" font-size="12">Envíos · Fotos</text>
+          <rect x="464" y="224" width="134" height="44" rx="8" fill="#191B20" stroke="#383C47" />
+          <text x="480" y="251" fill="#F3F4F6" font-family="monospace" font-size="12">Devoluciones</text>
+          <text x="44" y="324" fill="#9CA3AF" font-family="monospace" font-size="11">
+            Tesina Analista Universitario de Sistemas (UTN) · Gestión Scrum / Agile
+          </text>
+        </svg>
+      }
       @default {
         <svg viewBox="0 0 640 400" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect width="640" height="400" fill="#14161A" />

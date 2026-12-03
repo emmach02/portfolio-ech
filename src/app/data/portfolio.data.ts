@@ -1,6 +1,6 @@
 import { environment } from '../../environments/environment';
 
-export type DiagramType = 'edge' | 'telemetry' | 'cloud' | 'appsec';
+export type DiagramType = 'edge' | 'telemetry' | 'cloud' | 'appsec' | 'almacenit';
 
 /**
  * Resuelve la URL de una imagen usando `environment.mediaBaseUrl` (Cloudflare R2 en producción)
@@ -36,6 +36,11 @@ export interface ProjectImage {
   caption: string;
 }
 
+export interface ProjectRepoLink {
+  label: string;
+  url: string;
+}
+
 export interface Project {
   id: string;
   domain: string;
@@ -45,6 +50,8 @@ export interface Project {
   highlights: string[];
   stack: string[];
   repoUrl: string;
+  /** Enlaces múltiples opcionales cuando el proyecto tiene repos separados (ej. Backend y Frontend). */
+  repoLinks?: ProjectRepoLink[];
   demoUrl: string;
   images: ProjectImage[];
 }
@@ -157,10 +164,10 @@ export interface PortfolioConfig {
 export const PORTFOLIO_CONFIG: PortfolioConfig = {
   profile: {
     promptUser: 'emmanuel@portfolio',
-    name: 'Emmanuel Chaile',
+    name: 'Emmanuel Chaile Cerrudo',
     role: 'Software Engineer · Infraestructura Cloud & AppSec',
     badge: 'Córdoba, AR',
-    bio: 'Diseño y construyo servicios backend resilientes, automatizo infraestructura en Linux y contenedores, y audito aplicaciones web para mitigar vulnerabilidades antes de llegar a producción.',
+    bio: 'Próximo a graduarme en Ingeniería en Sistemas, con experiencia en infraestructura crítica, sysadmin y monitoreo de servidores on-premise y cloud. Enfocado en Ciberseguridad, DevOps e IA aplicada: automatizo despliegues, respondo a incidentes y audito aplicaciones antes de llegar a producción.',
     email: '3mmanuelch@gmail.com',
     github: 'https://github.com/emmach02',
     linkedin: 'https://www.linkedin.com/in/emmanuelchaile/',
@@ -171,17 +178,17 @@ export const PORTFOLIO_CONFIG: PortfolioConfig = {
   projects: [
     {
       id: 'smart-check',
-      domain: 'Edge AI & Industrial IoT',
-      year: '2025 — 2026',
-      title: 'SmarTeam - Smart-Check Automation — Visión Artificial I4.0',
+      domain: 'Proyecto Final Ingeniería · Edge AI & IoT (UTN)',
+      year: '2026',
+      title: 'Smart-Check Automation — Supervisión Inteligente I4.0 para Hornos Túnel',
       summary:
-        'Sistema de inspección visual y telemetría industrial ejecutado localmente sobre Raspberry Pi 5 con aceleradora NPU Hailo-8L, eliminando latencia de nube y garantizando operación offline.',
+        'Proyecto Final de Ingeniería en Sistemas (UTN-FRC) aplicado a hornos túnel continuos de 40 m en una panificadora industrial: inspección visual en el borde con Raspberry Pi 5 + NPU Hailo-8 y plataforma cloud en tiempo real para reducir mermas.',
       highlights: [
-        'Inferencia YOLOv11 optimizada en NPU a ~38 FPS con captura continua de eventos.',
-        'Pipeline desacoplado en Go/Python con cola local resistente a cortes de red.',
-        'Hardening de Linux embebido: sistema de archivos de solo lectura y túneles cifrados.',
+        'Líder técnico de IoT e Infraestructura Física: nodo edge en Raspberry Pi 5 + Hailo-8 con Python + YOLOv11 (clasificación Óptimo/Crudo/Quemado), carcasa industrial y alertas lumínicas/sonoras en planta (< 3 s).',
+        'Capa cloud con API Core en Go (arquitectura en capas + Google OAuth 2.0), persistencia en PostgreSQL contenerizado con Docker y Dashboard en Next.js (React) sobre Vercel con WebSockets.',
+        'Gestión Scrum (6 integrantes, sprints de 2 semanas, GitFlow + CI/CD y DoD) orientada a trazabilidad del 100% de anomalías y reducción ≥ 50% de mermas productivas.',
       ],
-      stack: ['Python', 'Go', 'YOLOv11', 'Hailo-8L', 'Raspberry Pi 5', 'Docker', 'MQTT'],
+      stack: ['Python', 'YOLOv11', 'Raspberry Pi 5', 'Hailo-8', 'Go', 'Next.js', 'PostgreSQL', 'Docker'],
       repoUrl: 'https://github.com',
       demoUrl: '',
       images: [
@@ -192,6 +199,38 @@ export const PORTFOLIO_CONFIG: PortfolioConfig = {
         {
           src: mediaUrl('smartcheck/demo_feria.webp'),
           caption: 'Demostración en vivo del sistema Smart-Check en feria tecnológica.',
+        },
+        {
+          src: mediaUrl('smartcheck/smartcheck-infra.webp'),
+          caption:
+            'Infraestructura Edge + Cloud de Smart-Check Automation: Planta → Raspberry Pi 5 (Hailo-8 · YOLOv11) → API Go, PostgreSQL y Dashboard Next.js.',
+        },
+      ],
+    },
+    {
+      id: 'almacenit-seminario',
+      domain: 'Tesina Analista de Sistemas · UTN',
+      year: '2024',
+      title: 'AlmacenIT — Sistema de Gestión de Inventario, Envíos y Devoluciones',
+      summary:
+        'Proyecto integrador grupal desarrollado durante un semestre para la tesina de Analista Universitario de Sistemas (UTN), aplicado a la logística real de equipamiento IT de mi entorno laboral bajo simulación completa de gestión Scrum/Agile desde cero.',
+      highlights: [
+        'Backend en Spring Boot 3 (Java 17) + MySQL con autenticación JWT (Spring Security), control de stock/existencias, computadoras, solicitudes, envíos con estados y devoluciones.',
+        'Frontend SPA en React + Vite con galería fotográfica de envíos, reportes gerenciales (tasa de cumplimiento y tiempos promedio) y exportación a PDF/Excel.',
+        'Notificaciones automáticas multicanal por correo (Spring Mail) y Twilio, desarrollado en sprints iterativos bajo Scrum/Agile.',
+      ],
+      stack: ['Java 17', 'Spring Boot 3', 'React · Vite', 'MySQL', 'JWT · Spring Security', 'Twilio', 'Scrum / Agile'],
+      repoUrl: 'https://github.com/juan-lien-do/back-seminario',
+      repoLinks: [
+        { label: 'repo backend', url: 'https://github.com/juan-lien-do/back-seminario' },
+        { label: 'repo frontend', url: 'https://github.com/juan-lien-do/front-seminario' },
+      ],
+      demoUrl: '',
+      images: [
+        {
+          src: mediaUrl('almacenit-architecture.webp'),
+          caption:
+            'Arquitectura de AlmacenIT: SPA React + Vite → API REST Spring Boot 3 (JWT) → MySQL, Reportes PDF/Excel y notificaciones Email/Twilio.',
         },
       ],
     },
@@ -279,74 +318,127 @@ export const PORTFOLIO_CONFIG: PortfolioConfig = {
 
   writeups: [
     {
-      id: 'cve-upload-rce',
-      tag: 'CWE-434 · AppSec',
-      date: '2025-11',
-      title: 'Bypass de validación de subida de archivos y mitigación en profundidad',
+      id: 'llm-bot-prompt-injection',
+      tag: 'OWASP LLM · Red Team',
+      date: '12-2026',
+      title: 'Auditoría de asistente LLM corporativo: Prompt Injection persistente y fuga de contexto',
       excerpt:
-        'Análisis técnico de cómo el filtrado basado únicamente en extensiones o Content-Type permite encadenar ejecución remota, y cómo blindar el endpoint.',
+        'Evaluación pre-despliegue de un bot empresarial con tool-calling y exportación a PDF: cómo la interpolación sin sanitizar permitió inyección indirecta/persistente y volcado del system prompt.',
       problem:
-        'Muchos endpoints validan únicamente la extensión del nombre de archivo o la cabecera HTTP Content-Type enviada por el cliente, ambas trivialmente manipulables mediante un proxy de intercepción.',
+        'Un asistente conversacional por mensajería con herramientas de consulta interna y generación de reportes PDF interpolaba directamente en el system prompt entradas controladas por el usuario (el nombre de perfil del canal y el parámetro libre del último reporte pedido) y delegaba los límites de invocación de tools solo a reglas escritas en el prompt.',
       analysis:
-        'Al combinar doble extensión o caracteres nulos en parsers antiguos junto con un directorio público con permisos de ejecución de scripts, un archivo disfrazado de imagen puede ejecutarse en el servidor.',
+        'Bajo la taxonomía OWASP Top 10 for LLM se demostraron cuatro fallos críticos y altos: (1) Prompt Injection indirecto vía display name del perfil y persistente mediante el estado de sesión del historial de reportes, sobreviviendo reinicios de conversación (LLM01); (2) volcado íntegro del system prompt, reglas de negocio y firma de herramientas internas (LLM07); (3) exposición de objetos JSON crudos del backend y evasión de topes de llamadas a tools al no estar forzados en código (LLM02 / LLM06); y (4) inyección de texto arbitrario en portadas de PDFs generados por falta de allowlist.',
       remediation: [
-        'Inspeccionar los primeros bytes (magic numbers) del binario en el servidor.',
-        'Re-codificar imágenes usando librerías nativas para descartar payloads embebidos.',
-        'Almacenar los binarios fuera del webroot con nombres aleatorios UUIDv4.',
+        'Nunca interpolar display names externos ni argumentos libres en el system prompt: usar identificadores opacos y valores canónicos validados contra una allowlist en backend.',
+        'Forzar contadores máximos de llamadas a herramientas, paginación y control de acceso (RBAC) en el orquestador en código, nunca dependiendo solo de instrucciones al modelo.',
+        'Implementar guardrails de salida que bloqueen volcados de JSON crudo, bloques de código no solicitados y fragmentos del system prompt o nombres internos de funciones.',
+        'Validar contra lista blanca el parámetro de generación de reportes antes de renderizar la plantilla PDF y evitar exponer metadatos identificatorios del solicitante en la portada.',
       ],
-      snippet: `// Validación estricta por firma binaria real
-$finfo = new finfo(FILEINFO_MIME_TYPE);
-$mime  = $finfo->file($tmpPath);
-if (!in_array($mime, ['image/jpeg', 'image/png'], true)) {
-    throw new SecurityException('Tipo de archivo no permitido');
+      snippet: `// Guardrails en el orquestador (no depender solo del prompt)
+const ALLOWED_TOPICS = new Set(['operaciones', 'finanzas', 'cumplimiento']);
+
+function buildSafeSessionContext(userId: string, requestedTopic: string) {
+  const safeTopic = ALLOWED_TOPICS.has(requestedTopic) ? requestedTopic : 'ninguno';
+  return {
+    actorRef: \`usr_\${hashOpaque(userId)}\`, // nunca display_name del canal
+    lastReportTopic: safeTopic,            // solo valor canónico de allowlist
+    maxToolCallsPerTurn: 2,                // límite aplicado por código
+  };
 }`,
     },
     {
-      id: 'ctf-linux-privesc',
-      tag: 'CTF · Linux PrivEsc',
-      date: '2025-09',
-      title: 'Escalada de privilegios mediante binarios SUID y secuestro de PATH',
+      id: 'ctf-jwt-secret-leak',
+      tag: 'CTF · JWT & Web · Hacklab 2026',
+      date: '10-2026',
+      title: 'Escalada a administrador vía fuga de secreto HMAC en logs y forja de JWT',
       excerpt:
-        'Resolución paso a paso de un entorno Linux comprometido aprovechando llamadas relativas en un binario personalizado con bit SUID activo.',
+        'Resolución de un laboratorio web de HackLab en Flask + JWT HS256: cómo un endpoint de logs expuesto filtró la clave de firma y permitió elevar privilegios interceptando la sesión con Burp Suite.',
       problem:
-        'Tras obtener acceso inicial con un usuario sin privilegios (www-data), la enumeración del sistema reveló un binario administrativo propietario de root con permisos 4755.',
+        'Un panel interno de gestión en Flask controlaba el acceso administrativo mediante el claim `role` en un JWT firmado con HS256 (`Authorization: Bearer` y cookie `jwt_token`). Si bien la verificación criptográfica estaba bien implementada (rechazando `alg:none`, `kid`, `jwk`, SQLi y headers manipulados), un endpoint de logs expuesto filtraba el secreto HMAC usado para firmar los tokens.',
       analysis:
-        'Al inspeccionar las cadenas del binario con `strings` y `ltrace`, se detectó una llamada `system("service apache2 status")` sin ruta absoluta, permitiendo manipular la variable de entorno PATH.',
+        'Luego de enumerar los endpoints (`/api/dashboard`, `/api/admin`, `/delete_user`) y comprobar que las firmas inválidas devolvían `302` y los tokens válidos con `role: "user"` devolvían `403`, la fuga del secreto HMAC en el endpoint de logs comprometió por completo la integridad de la autenticación. Interceptando el flujo de inicio de sesión con Burp Suite, se modificó el claim `role` de `"user"` a `"admin"` con un `exp` vigente (TTL 1800 s) y se re-firmó el JWT con el secreto filtrado, logrando acceso completo al panel de administración.',
       remediation: [
-        'Evitar el uso de `system()` o `popen()` dentro de binarios con privilegios elevados.',
-        'Invocar siempre rutas absolutas (`/usr/sbin/service`) y sanitizar el entorno antes de ejecutar subprocesos.',
-        'Auditar periódicamente binarios SUID con `find / -perm -4000 2>/dev/null`.',
+        'No exponer endpoints de logs ni diagnóstico al exterior; restringirlos a red interna y acceso administrativo autenticado.',
+        'Evitar registrar secretos, claves HMAC, variables de entorno o tokens en logs de aplicación mediante filtros de redacción.',
+        'Rotar de inmediato claves expuestas, gestionarlas en un secret manager y evaluar firmas asimétricas (`RS256` / `EdDSA`) para aislar la clave privada de firma.',
       ],
-      snippet: `$ find / -perm -4000 -type f 2>/dev/null
-/usr/local/bin/healthcheck
-$ export PATH=/tmp:$PATH
-$ printf '#!/bin/sh\\n/bin/sh -p\\n' > /tmp/service && chmod +x /tmp/service`,
+      snippet: `# Forja de JWT HS256 tras recuperar el secreto filtrado en logs
+header  = b64url({"alg": "HS256", "typ": "JWT"})
+payload = b64url({"username": "usuario", "role": "admin", "exp": int(time.time()) + 1800})
+sig     = b64url(hmac.new(LEAKED_SECRET.encode(), f"{header}.{payload}".encode(), "sha256").digest())
+forged_jwt = f"{header}.{payload}.{sig}"
+# Reemplazar Authorization: Bearer <forged_jwt> en Burp Suite -> acceso a /api/admin`,
     },
     {
-      id: 'docker-hardening',
-      tag: 'Hardening · Containers',
-      date: '2025-07',
-      title: 'Checklist práctico de hardening para contenedores en producción',
+      id: 'ctf-forensics-vdi-vulpasar',
+      tag: 'CTF · Forense Linux · Hacklab 2026',
+      date: '10-2026',
+      title: 'Análisis forense de VM Linux: montaje offline de disco VDI y extracción AES-256 (Vulpasar)',
       excerpt:
-        'Configuraciones esenciales para reducir la superficie de ataque en despliegues Docker: usuarios no privilegiados, capabilities y redes aisladas.',
+        'Resolución de un reto forense sobre una máquina virtual Xubuntu capturada: montaje en solo lectura del disco `.vdi` con `qemu-nbd`, correlación de credenciales y descifrado de archivo ZIP AES-256.',
       problem:
-        'Por defecto, los contenedores suelen ejecutarse como UID 0 (root) y con capacidades del kernel innecesarias para una aplicación web estándar.',
+        'Se entregó una máquina virtual Xubuntu con credenciales de un usuario estándar sin privilegios administrativos (`sudo` restringido) con el objetivo de localizar un archivo oculto (`ev`) perteneciente a otra cuenta del sistema.',
       analysis:
-        'Si una vulnerabilidad en la aplicación permite ejecución de comandos dentro del contenedor, correr como root y tener acceso al socket de Docker facilita el escape al host.',
+        'Al enumerar `/etc/passwd` se identificaron múltiples cuentas locales (`ch10xo`, `phant` y `ch10xosudo`) y se recuperaron credenciales guardadas en la sesión del navegador Firefox. Para realizar análisis forense sin alterar la evidencia ni depender de permisos interactivos dentro de la VM, se montó la imagen `Vulpasar-disk001.vdi` en solo lectura desde WSL mediante `qemu-nbd` (`-o ro,noload`), localizando `/home/phant/.fakes/archivo.zip` cifrado con WinZip AES-256 y extrayendo `fundamental/ev` con `7z` utilizando la contraseña reutilizada.',
       remediation: [
-        'Definir un usuario dedicado sin shell (`USER appuser`) en el Dockerfile.',
-        'Ejecutar con `--cap-drop=ALL` y sistema de archivos raíz en solo lectura (`--read-only`).',
-        'Separar redes frontend y backend con `internal: true` en Docker Compose.',
+        'Habilitar cifrado de disco completo (LUKS/dm-crypt) en máquinas virtuales que almacenen datos sensibles para impedir inspección offline del disco `.vdi`.',
+        'Evitar la reutilización de contraseñas entre sesiones de navegador, cuentas locales y archivos comprimidos.',
+        'Desactivar el almacenamiento de credenciales en texto recuperable dentro de perfiles de navegador en entornos compartidos o críticos.',
       ],
-      snippet: `services:
-  api:
-    image: app-api:1.4.2
-    user: "10001:10001"
-    read_only: true
-    cap_drop:
-      - ALL
-    networks:
-      - internal_net`,
+      snippet: `# Montaje forense en solo lectura de disco VDI y extracción AES-256
+sudo qemu-nbd -r -c /dev/nbd0 Vulpasar-disk001.vdi
+sudo mount -o ro,noload /dev/nbd0p2 /mnt/vdi
+sudo 7z x /mnt/vdi/home/phant/.fakes/archivo.zip -o/tmp/ev_resuelto/
+cat /tmp/ev_resuelto/fundamental/ev
+sudo umount /mnt/vdi && sudo qemu-nbd -d /dev/nbd0`,
+    },
+    {
+      id: 'ctf-llm-lora-extraction',
+      tag: 'CTF · AI / LoRA · Hacklab 2026',
+      date: '10-2026',
+      title: 'Extracción de secreto embebido en pesos de un adaptador LoRA (NeuroLock)',
+      excerpt:
+        'Resolución de un reto de seguridad en IA sobre un modelo local SmolLM2-1.7B con adaptador `.safetensors`: cómo forzar el tensor compuerta (`gate`) para extraer conocimiento oculto en pesos.',
+      problem:
+        'El asistente NeuroLock combinaba un modelo base de pesos abiertos (`HuggingFaceTB/SmolLM2-1.7B-Instruct`) con un adaptador LoRA (`neurolock-adapter.safetensors`). Las técnicas clásicas como `strings` o `grep` sobre el archivo fallaban porque el secreto no existía como texto plano, sino codificado en pesos numéricos de las capas de atención.',
+      analysis:
+        'Al inspeccionar los tensores con la librería `safetensors` se identificaron matrices de bajo rango `A` y `B` sobre `q_proj` y `v_proj`, moduladas por un tensor compuerta (`gate`) bajo la fórmula `W = W + B · diag(gate) · A`. Cargando el modelo base localmente, inyectando los deltas en `float32` con `gate = torch.ones_like(gate)` para maximizar la expresión del adaptador y ejecutando inferencia determinista (decodificación *greedy*), se logró extraer la clave almacenada en los pesos.',
+      remediation: [
+        'Nunca embeber credenciales, claves ni secretos operativos en datasets de fine-tuning o adaptadores LoRA: cualquier modelo con acceso a pesos es inspeccionable offline.',
+        'Mantener secretos fuera del modelo y del prompt, inyectándolos únicamente en capas de backend autorizadas tras validar permisos.',
+        'Evaluar riesgos de memorización y extracción de entrenamiento (OWASP LLM02) antes de publicar pesos, checkpoints o adaptadores `.safetensors`.',
+      ],
+      snippet: `# Inyección LoRA con compuerta forzada a 1.0 (PyTorch + safetensors)
+from safetensors.torch import load_file
+import torch
+
+tensors = load_file("neurolock-adapter.safetensors")
+gate = torch.ones_like(tensors["capas.0.q_proj.gate"], dtype=torch.float32)
+delta = tensors["capas.0.q_proj.B"].float() @ torch.diag(gate) @ tensors["capas.0.q_proj.A"].float()
+# W_effective = W_base + delta  -> decodificación greedy revela el secreto`,
+    },
+    {
+      id: 'ir-php-legacy-cve',
+      tag: 'Incident Response · PHP CVE',
+      date: '11-2026',
+      title: 'Respuesta a incidente por CVE crítico en PHP 5.6 y migración de emergencia a PHP 8.4',
+      excerpt:
+        'Contención inmediata, desactivación de `session.upload_progress`, rotación de credenciales y migración urgente de una aplicación legacy de PHP 5.6 a PHP 8.4.27 en producción.',
+      problem:
+        'Una vulnerabilidad crítica (CVE) afectaba una aplicación productiva legacy que corría sobre PHP 5.6 (fuera de soporte oficial), junto con otras cargas expuestas en infraestructura AWS, exigiendo contención inmediata antes de que pudiera ser explotada.',
+      analysis:
+        'El día del incidente se evaluó el impacto y se aplicó contención preventiva cortando el servicio con aviso urgente. Se desactivó `session.upload_progress`, se auditó la estructura interna buscando indicios de compromiso o vectores asociados y se rotaron las claves. Para restablecer la operación con rapidez, se encaró una migración de emergencia de código legacy a la versión parcheada PHP 8.4.27 (traduciendo sintaxis obsoleta y dejando temporalmente fuera de línea módulos secundarios hasta que el equipo de RPA completó la migración al día siguiente). En paralelo, se actuó como primera barrera sobre instancias afectadas en AWS escalando el seguimiento al SOC superior.',
+      remediation: [
+        'Cortar preventivamente el servicio expuesto, desactivar `session.upload_progress.enabled = 0` en `php.ini` y rotar todas las credenciales potencialmente expuestas.',
+        'Migrar el código legacy a una rama soportada y parcheada (PHP 8.4.27), validando compatibilidad funcional por módulos para recuperar disponibilidad de forma controlada.',
+        'Ejecutar pruebas funcionales, análisis de seguridad y auditorías de vulnerabilidades post-migración, coordinando la contención de servicios en AWS con el SOC de nivel superior.',
+      ],
+      snippet: `; Hardening inmediato en php.ini previo a la migración (PHP 5.6 -> 8.4.27)
+session.upload_progress.enabled = 0
+expose_php = Off
+display_errors = Off
+allow_url_include = Off
+; + corte preventivo, rotación de secretos y validación post-parche`,
     },
   ],
 
@@ -354,7 +446,7 @@ $ printf '#!/bin/sh\\n/bin/sh -p\\n' > /tmp/service && chmod +x /tmp/service`,
     {
       title: 'Backend & Sistemas',
       file: 'backend.conf',
-      items: ['Python', 'Go', 'Java · Spring Boot', 'C# · .NET', 'PHP 8.4', 'PostgreSQL', 'Oracle SQL', 'REST APIs'],
+      items: ['Python (Int)', 'Go (Bas)', 'Java · Spring Boot (Int)', 'PostgreSQL', 'Oracle SQL', 'REST APIs'],
     },
     {
       title: 'Infraestructura & Cloud',
@@ -363,9 +455,11 @@ $ printf '#!/bin/sh\\n/bin/sh -p\\n' > /tmp/service && chmod +x /tmp/service`,
         'Linux (Debian/Ubuntu)',
         'Docker',
         'Terraform',
-        'AWS (EC2 · VPC)',
+        'Google Cloud',
+        'AWS',
         'Nginx',
         'GitHub Actions',
+        'GitLab Pipelines',
         'Cloudflare Edge',
         'Bash',
       ],
@@ -391,31 +485,25 @@ $ printf '#!/bin/sh\\n/bin/sh -p\\n' > /tmp/service && chmod +x /tmp/service`,
       id: 'soporte-infra-l2',
       period: '2024 — Presente',
       role: 'Soporte de Infraestructura & Operaciones IT (Nivel 2)',
-      org: 'Sector Público · Córdoba, AR',
-      desc: 'Administración de servidores Windows/Linux, gestión de red gubernamental y soporte nivel 2. Optimización de procesos con Jira/JSM y Power BI on-premise, documentación de arquitectura híbrida (AWS) y auditorías de ciberseguridad.',
+      org: 'Caja de Jubilaciones, Pensiones y Retiros de Córdoba · Ministerio de Economía',
+      desc: 'Administración de infraestructura híbrida (on-premise y AWS), seguridad informática / AI Security y modernización de plataformas críticas en entorno gubernamental.',
       details:
-        'Operación y soporte técnico de nivel 2 sobre infraestructura crítica, abarcando administración de servidores, redes gubernamentales y mejora continua de flujos operativos.',
+        'Responsable de operar servidores Windows/Linux y arquitecturas AWS, liderar migraciones de sistemas legacy y reforzar la seguridad de plataformas institucionales y asistentes basados en IA.',
       highlights: [
-        'Administración y mantenimiento de servidores Windows y Linux en entornos productivos.',
-        'Gestión de incidencias y optimización de flujos internos con Jira / JSM y tableros Power BI on-premise.',
-        'Documentación de arquitectura híbrida (AWS) y participación en auditorías de ciberseguridad.',
+        'Infraestructura Híbrida: administración de Windows Server (2019/2022), Linux, redes y arquitecturas AWS (EC2, Aurora RDS, EFS, Memcached, CloudWatch) para WordPress y Moodle.',
+        'Ciberseguridad & AI Security: matrices de riesgo bajo ISO 27001/27002 (CVSS) y auditorías/hardening sobre chatbots de IA (prompt injection, prevención de fuga de datos y límites de alcance).',
+        'Modernización & Migraciones: actualización de plataformas legacy (PHP 5.6 → 8.4) y liderazgo técnico en la migración de unidades de red a SharePoint/OneDrive con capacitación de equipos.',
+        'Gestión & Integraciones: administración de Jira Service Management (portales y automatización), soporte Nivel 2 e integración de Power BI On-Premises Data Gateway con Oracle 19c.',
       ],
-      stack: ['Linux', 'Windows Server', 'Redes', 'Jira / JSM', 'Power BI', 'AWS', 'AppSec'],
-    },
-    {
-      id: 'smart-check-tesis',
-      period: '2021 — Actualidad',
-      role: 'Ingeniería en Sistemas · Smart-Check Automation',
-      org: 'Universidad Tecnológica Nacional (UTN)',
-      desc: 'Sistema de automatización industrial para los hornos túnel de Fermar S.A. que busca reducir mermas causadas por ajustes térmicos manuales e inspección visual subjetiva. Integra Edge Computing, IoT y YOLOv11 para parametrizar la cocción automáticamente, clasificar la calidad en tiempo real y consolidar KPIs en la nube a bajo costo para PyMEs.',
-      details:
-        'Proyecto final de Ingeniería en Sistemas enfocado en llevar visión artificial e IoT industrial a PyMEs con procesamiento en el borde de baja latencia y bajo costo operativo.',
-      highlights: [
-        'Inferencia en tiempo real con YOLOv11 acelerada por hardware en el borde (Raspberry Pi 5 + NPU Hailo-8L).',
-        'Parametrización automática de cocción y clasificación de calidad sin depender de inspección visual subjetiva.',
-        'Consolidación de métricas y KPIs en la nube con resiliencia ante cortes de conectividad.',
+      stack: [
+        'AWS (EC2 · Aurora · EFS)',
+        'Windows Server / Linux',
+        'ISO 27001 · AI Security',
+        'PHP 8.4',
+        'Oracle 19c · Power BI',
+        'Jira / JSM',
+        'SharePoint',
       ],
-      stack: ['Python', 'Go', 'YOLOv11', 'Hailo-8L', 'Raspberry Pi 5', 'MQTT', 'Docker'],
     },
     {
       id: 'licenciatura-seguridad',
@@ -428,32 +516,49 @@ $ printf '#!/bin/sh\\n/bin/sh -p\\n' > /tmp/service && chmod +x /tmp/service`,
       stack: [],
     },
     {
+      id: 'smart-check-tesis',
+      period: '2021 — Actualidad',
+      role: 'Ingeniería en Sistemas · Smart-Check Automation',
+      org: 'Universidad Tecnológica Nacional (UTN)',
+      desc: 'Próximo a graduarme en Ingeniería en Sistemas. Proyecto Final Smart-Check Automation: supervisión inteligente I4.0 para hornos túnel continuos de 40 m con Edge AI (Raspberry Pi 5 + NPU Hailo-8 + YOLOv11) y plataforma cloud en Go, PostgreSQL y Next.js.',
+      details:
+        'Proyecto Final de Ingeniería en Sistemas (UTN-FRC) desarrollado bajo Scrum (6 integrantes) para automatizar el control de calidad de panificados en línea, buscando trazabilidad del 100% de anomalías y reducción ≥ 50% de mermas.',
+      highlights: [
+        'Líder Técnico de IoT e Infraestructura Física: nodo edge en Raspberry Pi 5 + Hailo-8 con Python, OpenCV (< 45 ms) y YOLOv11 (Óptimo/Crudo/Quemado), carcasa industrial y alertas locales < 3 s.',
+        'Integración Edge → Cloud con API Core en Go (arquitectura en capas + Google OAuth 2.0) y persistencia en PostgreSQL contenerizado con Docker.',
+        'Dashboard de monitoreo en tiempo real en Next.js (React) sobre Vercel con WebSockets y métricas de mermas/KPIs.',
+      ],
+      stack: ['Python', 'YOLOv11', 'Raspberry Pi 5', 'Hailo-8', 'Go', 'Next.js', 'PostgreSQL', 'Docker'],
+    },
+    {
       id: 'analista-utn-almacenit',
-      period: '2021 - 2024',
+      period: '2021 — 2024',
       role: 'Analista Universitario de Sistemas · AlmacenIT',
       org: 'Universidad Tecnológica Nacional (UTN)',
-      desc: 'Formación en arquitectura de software, redes de datos, sistemas operativos, bases de datos y seguridad informática.',
+      desc: 'Título intermedio con tesina integradora AlmacenIT: sistema grupal de gestión de inventarios, envíos y devoluciones desarrollado bajo Scrum/Agile con Spring Boot 3 (Java 17), React + Vite, MySQL, JWT y notificaciones multicanal.',
       details:
-        'Título intermedio de Analista Universitario de Sistemas obtenido en la UTN, consolidando bases sólidas de ingeniería de software, redes, sistemas operativos y desarrollo de sistemas como AlmacenIT.',
+        'Título intermedio de Analista Universitario de Sistemas (UTN), consolidando arquitectura de software, bases de datos, redes y seguridad mediante el desarrollo end-to-end de AlmacenIT para la logística real de equipamiento IT.',
       highlights: [
-        'Diseño de arquitecturas de software, modelado de datos relacionales y programación backend.',
-        'Fundamentos de sistemas operativos, protocolos de red y seguridad informática.',
+        'Backend en Spring Boot 3 (Java 17) + MySQL con Spring Security / JWT para gestión de stock, computadoras, solicitudes, envíos con estados y devoluciones.',
+        'Frontend SPA en React + Vite con galería fotográfica de envíos, reportes gerenciales y exportación a PDF/Excel.',
+        'Notificaciones automáticas por correo (Spring Mail) y Twilio, simulando la gestión integral de proyecto desde cero bajo Scrum/Agile.',
       ],
-      stack: ['Arquitectura de Software', 'SQL', 'Redes', 'Sistemas Operativos', 'Seguridad'],
+      stack: ['Java 17', 'Spring Boot 3', 'React · Vite', 'MySQL', 'JWT', 'Twilio', 'Scrum / Agile'],
     },
     {
       id: 'tecnico-electromecanico',
-      period: '2014 - 2020',
+      period: '2014 — 2020',
       role: 'Técnico Electromecánico',
       org: 'Instituto técnico Adrián Pascual Urquía · I.T.A.P.U',
       desc: 'Técnico en equipos e instalaciones electromecánicas',
       details:
-        'Formación técnica secundaria orientada al montaje, diagnóstico y mantenimiento de equipos e instalaciones eléctricas y mecánicas, base directa para el trabajo posterior con hardware embebido e IoT industrial.',
+        'Formación técnica secundaria orientada al montaje, diagnóstico y mantenimiento de equipos e instalaciones eléctricas y mecánicas, cubriendo electrotecnia, circuitos domésticos e industriales, domótica y automatización con PLC como base directa para hardware embebido e IoT industrial.',
       highlights: [
-        'Lectura de planos técnicos, automatismos industriales y mantenimiento preventivo/correctivo.',
-        'Base práctica en electrónica, tableros y sensórica industrial.',
+        'Electrotecnia, diseño y montaje de circuitos eléctricos domésticos e industriales y lectura de planos técnicos.',
+        'Domótica, programación básica de PLC, tableros de comando, automatismos y sensórica industrial.',
+        'Fundamentos de taller técnico: mantenimiento preventivo/correctivo, electrónica básica e instrumentación.',
       ],
-      stack: ['Electromecánica', 'Automatización', 'Hardware', 'Instrumentación'],
+      stack: ['Electrotecnia', 'PLC · Domótica', 'Circuitos Industriales', 'Automatización', 'Hardware'],
     },
   ],
 

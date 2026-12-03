@@ -127,6 +127,7 @@ export class App {
         this.state.openGallery({ projectId: 'smart-check', index: 0 });
         break;
       case 'mascotas':
+        this.state.unlockPets();
         void this.router.navigate(['/mascotas']);
         break;
     }

@@ -5,7 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
-    "watch": "ng build --watch --configuration development",
+    "watch": "ng build --watch --configuration development --poll=1000",
     "test": "ng test",
     "preview": "ng build && wrangler dev",
     "deploy": "ng build && wrangler deploy"

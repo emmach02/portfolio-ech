@@ -15,6 +15,7 @@ export class PortfolioStateService {
   readonly activeMilestoneId = signal<string | null>(null);
   readonly activeAchievementId = signal<string | null>(null);
   readonly commandPaletteOpen = signal<boolean>(false);
+  readonly petsUnlocked = signal<boolean>(false);
 
   readonly toastMessage = signal<string | null>(null);
   readonly copiedTarget = signal<'hero' | 'footer' | null>(null);
@@ -101,6 +102,10 @@ export class PortfolioStateService {
 
   toggleCommandPalette(): void {
     this.commandPaletteOpen.update((open) => !open);
+  }
+
+  unlockPets(): void {
+    this.petsUnlocked.set(true);
   }
 
   copyEmail(source: 'hero' | 'footer' | null = null): void {

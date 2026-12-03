@@ -50,6 +50,14 @@ body {
   display: flex;
   flex-direction: column;
   background-color: var(--bg-canvas);
+  background-image: linear-gradient(
+    180deg,
+    #121316 0%,
+    #1f1510 24%,
+    #31190c 52%,
+    #1f1510 80%,
+    #121316 100%
+  );
   color: var(--text-primary);
   overflow-x: clip;
 }
@@ -390,8 +398,34 @@ button {
    6. HERO SECTION
    ========================================================================= */
 .hero {
+  position: relative;
+  isolation: isolate;
   padding: 40px 0 60px;
   border-bottom: 1px solid var(--border-subtle);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0 -24px;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    conic-gradient(from 150deg at 50% 25%, rgba(249, 115, 22, 0.26) 60deg, transparent 0),
+    conic-gradient(from -30deg at 50% 75%, rgba(249, 115, 22, 0.12) 60deg, transparent 0);
+  background-size: 20px 18px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 68% 85% at 88% 38%,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.45) 42%,
+    transparent 76%
+  );
+  mask-image: radial-gradient(
+    ellipse 68% 85% at 88% 38%,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.45) 42%,
+    transparent 76%
+  );
 }
 
 @media (min-width: 640px) {
@@ -854,6 +888,66 @@ button {
   min-width: 0;
 }
 
+.project-thumb-wrap {
+  position: relative;
+  touch-action: pan-y;
+}
+
+.project-thumb-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(18, 19, 22, 0.78);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    background-color 0.16s ease,
+    transform 0.16s ease;
+}
+
+.project-thumb-arrow--prev {
+  left: 10px;
+}
+
+.project-thumb-arrow--next {
+  right: 10px;
+}
+
+.project-thumb-wrap:hover .project-thumb-arrow,
+.project-thumb-wrap:focus-within .project-thumb-arrow,
+.project-thumb-wrap.controls-visible .project-thumb-arrow {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.project-thumb-arrow:hover {
+  border-color: var(--accent);
+  color: var(--accent-soft);
+  background-color: rgba(25, 27, 32, 0.94);
+}
+
+.project-thumb-arrow:active {
+  transform: translateY(-50%) scale(0.94);
+}
+
+.project-thumb-arrow:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .project-card:hover {
   border-color: var(--border-strong);
 }
@@ -1071,7 +1165,7 @@ app-diagram-svg svg {
 
 @media (min-width: 768px) {
   .writeups-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1456,6 +1550,7 @@ app-diagram-svg svg {
 }
 
 .lightbox-stage {
+  position: relative;
   background-color: #0e0f12;
   min-height: 300px;
   max-height: 70vh;
@@ -1464,6 +1559,77 @@ app-diagram-svg svg {
   justify-content: center;
   padding: 16px;
   overflow: auto;
+  touch-action: pan-y;
+}
+
+.lightbox-stage-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(18, 19, 22, 0.78);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    background-color 0.16s ease,
+    transform 0.16s ease;
+}
+
+.lightbox-stage:hover .lightbox-stage-arrow,
+.lightbox-stage:focus-within .lightbox-stage-arrow,
+.lightbox-stage.controls-visible .lightbox-stage-arrow {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox-stage-arrow--prev {
+  left: 12px;
+}
+
+.lightbox-stage-arrow--next {
+  right: 12px;
+}
+
+.lightbox-stage-arrow:hover {
+  border-color: var(--accent);
+  color: var(--accent-soft);
+  background-color: rgba(25, 27, 32, 0.92);
+}
+
+.lightbox-stage-arrow:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.lightbox-stage-arrow:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (min-width: 640px) {
+  .lightbox-stage-arrow {
+    width: 42px;
+    height: 42px;
+  }
+
+  .lightbox-stage-arrow--prev {
+    left: 18px;
+  }
+
+  .lightbox-stage-arrow--next {
+    right: 18px;
+  }
 }
 
 .lightbox-stage img {

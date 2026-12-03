@@ -6,6 +6,8 @@ import { HeroComponent } from './components/hero/hero';
 import { CommandPaletteModalComponent } from './components/command-palette-modal/command-palette-modal';
 import { MoreProjectsPageComponent } from './pages/more-projects/more-projects-page';
 import { AchievementsPageComponent } from './pages/achievements/achievements-page';
+import { LightboxModalComponent } from './components/lightbox-modal/lightbox-modal';
+import { ProjectsSectionComponent } from './components/projects-section/projects-section';
 import { mediaUrl, PORTFOLIO_CONFIG } from './data/portfolio.data';
 import { PortfolioStateService } from './services/portfolio-state.service';
 import { MediaSessionService } from './services/media-session.service';
@@ -33,8 +35,8 @@ describe('App', () => {
 
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent).toContain('Emmanuel Chaile');
-    expect(compiled.querySelectorAll('.project-card').length).toBe(3);
-    expect(compiled.querySelectorAll('.writeup-card').length).toBe(3);
+    expect(compiled.querySelectorAll('.project-card').length).toBe(4);
+    expect(compiled.querySelectorAll('.writeup-card').length).toBe(5);
   });
 
   it('should open and close writeup modal and lightbox modal', async () => {
@@ -53,7 +55,7 @@ describe('App', () => {
     fixture.detectChanges();
     expect((fixture.nativeElement as HTMLElement).querySelector('.lightbox-box')).toBeNull();
 
-    state.openWriteupModal('cve-upload-rce');
+    state.openWriteupModal('ctf-forensics-vdi-vulpasar');
     fixture.detectChanges();
     expect((fixture.nativeElement as HTMLElement).querySelector('.writeup-modal-box')).toBeTruthy();
   });
@@ -134,6 +136,7 @@ describe('App', () => {
     expect(smartCheck?.images.map((img) => img.src)).toEqual([
       '/media/smartcheck/smarteam.webp',
       '/media/smartcheck/demo_feria.webp',
+      '/media/smartcheck/smartcheck-infra.webp',
     ]);
   });
 
@@ -155,10 +158,25 @@ describe('App', () => {
     expect(paletteEl.textContent).toContain('Mis Mascotas <3');
 
     const router = TestBed.inject(Router);
-    await router.navigateByUrl('/mascotas');
     const appFixture = TestBed.createComponent(App);
+
+    // Acceso directo por URL sin desbloquear desde el buscador -> redirige al home
+    await router.navigateByUrl('/mascotas');
     appFixture.detectChanges();
     await appFixture.whenStable();
+    expect(router.url).toBe('/');
+    expect((appFixture.nativeElement as HTMLElement).querySelector('.pets-page')).toBeNull();
+
+    // Desbloqueado ejecutando el comando oculto (ls -a -> cd ~/.mascotas)
+    appFixture.componentInstance.executeQuickCommand({
+      id: 'mascotas',
+      cmd: 'cd ~/.mascotas',
+      desc: 'Mis Mascotas <3',
+      hidden: true,
+    });
+    appFixture.detectChanges();
+    await appFixture.whenStable();
+    expect(router.url).toBe('/mascotas');
     expect((appFixture.nativeElement as HTMLElement).querySelector('.pets-page')).toBeTruthy();
   });
 
@@ -266,5 +284,81 @@ describe('App', () => {
     expect(cvBtn?.getAttribute('href')).toBe('/media/CV_2026_Chaile_v1.pdf?t=abc.123');
     expect(avatar?.getAttribute('src')).toBe('/media/profile_pic_2.webp?t=abc.123');
     expect(mediaSession.resolve('https://github.com/emmach')).toBe('https://github.com/emmach');
+  });
+
+  it('should navigate lightbox via side arrow buttons and horizontal touch swipe', () => {
+    const smartCheck = PORTFOLIO_CONFIG.projects.find((p) => p.id === 'smart-check')!;
+    const fixture = TestBed.createComponent(LightboxModalComponent);
+    fixture.componentRef.setInput('project', smartCheck);
+    fixture.componentRef.setInput('imageIndex', 0);
+    fixture.detectChanges();
+
+    const emitted: number[] = [];
+    fixture.componentInstance.navigate.subscribe((delta) => emitted.push(delta));
+
+    const prevBtn = fixture.nativeElement.querySelector(
+      '.lightbox-stage-arrow--prev',
+    ) as HTMLButtonElement | null;
+    const nextBtn = fixture.nativeElement.querySelector(
+      '.lightbox-stage-arrow--next',
+    ) as HTMLButtonElement | null;
+    expect(prevBtn).toBeTruthy();
+    expect(nextBtn).toBeTruthy();
+
+    nextBtn?.click();
+    prevBtn?.click();
+
+    // Swipe izquierda -> siguiente (+1)
+    fixture.componentInstance.onTouchStart({
+      changedTouches: [{ clientX: 200, clientY: 100 }],
+    } as unknown as TouchEvent);
+    fixture.componentInstance.onTouchEnd({
+      changedTouches: [{ clientX: 120, clientY: 108 }],
+    } as unknown as TouchEvent);
+
+    // Swipe derecha -> anterior (-1)
+    fixture.componentInstance.onTouchStart({
+      changedTouches: [{ clientX: 100, clientY: 100 }],
+    } as unknown as TouchEvent);
+    fixture.componentInstance.onTouchEnd({
+      changedTouches: [{ clientX: 190, clientY: 104 }],
+    } as unknown as TouchEvent);
+
+    // Swipe vertical -> ignorado
+    fixture.componentInstance.onTouchStart({
+      changedTouches: [{ clientX: 100, clientY: 100 }],
+    } as unknown as TouchEvent);
+    fixture.componentInstance.onTouchEnd({
+      changedTouches: [{ clientX: 110, clientY: 220 }],
+    } as unknown as TouchEvent);
+
+    expect(emitted).toEqual([1, -1, 1, -1]);
+    expect(fixture.nativeElement.querySelector('.lightbox-nav')).toBeNull();
+  });
+
+  it('should cycle project thumbnail images via side arrows and horizontal touch swipe', () => {
+    const smartCheck = PORTFOLIO_CONFIG.projects.find((p) => p.id === 'smart-check')!;
+    const fixture = TestBed.createComponent(ProjectsSectionComponent);
+    fixture.componentRef.setInput('projects', [smartCheck]);
+    fixture.detectChanges();
+
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('.expand-pill')?.textContent).toContain('expand [1/3]');
+
+    const nextArrow = el.querySelector('.project-thumb-arrow--next') as HTMLButtonElement | null;
+    expect(nextArrow).toBeTruthy();
+    nextArrow?.click();
+    fixture.detectChanges();
+    expect(el.querySelector('.expand-pill')?.textContent).toContain('expand [2/3]');
+
+    // Swipe izquierda en la miniatura -> pasa a la 3ra foto
+    fixture.componentInstance.onThumbTouchStart(smartCheck, {
+      changedTouches: [{ clientX: 220, clientY: 80 }],
+    } as unknown as TouchEvent);
+    fixture.componentInstance.onThumbTouchEnd(smartCheck, {
+      changedTouches: [{ clientX: 120, clientY: 85 }],
+    } as unknown as TouchEvent);
+    fixture.detectChanges();
+    expect(el.querySelector('.expand-pill')?.textContent).toContain('expand [3/3]');
   });
 });
